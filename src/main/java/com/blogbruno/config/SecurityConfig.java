@@ -10,8 +10,6 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 
-import static org.springframework.security.config.Customizer.withDefaults;
-
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
@@ -44,8 +42,9 @@ public class SecurityConfig {
 
     @Bean
     public UserDetailsService userDetailsService() {
+        // O usuário do seu irmão com a nova senha forte
         UserDetails user = User.withUsername("Bruno Vinicius")
-                .password("{noop}123")
+                .password("{bcrypt}$2a$12$0eS5Z1srRBLBXF6tsTHetOCGy2c6OO6gjfhK6iONJyFTQmSVixA76") // Trocaremos o {noop} pelo {bcrypt} depois!
                 .roles("ADMIN")
                 .build();
 

@@ -41,8 +41,6 @@ public class BlogController {
         return "redirect:/"; // Volta para a página inicial
     }
 
-    // ... seus outros métodos ...
-
     // Abre o formulário de edição com os dados já preenchidos
     @GetMapping("/editar/{id}")
     public ModelAndView prepararEditar(@PathVariable("id") Long id) {
@@ -59,13 +57,19 @@ public class BlogController {
         return "redirect:/";
     }
 
-
-    // Este método abre a página elegante de leitura
+    // Este método abre a página elegante de leitura E CONTA A VISITA
     @GetMapping("/post/{id}")
     public ModelAndView lerPost(@PathVariable("id") Long id) {
         ModelAndView mv = new ModelAndView("ler-post");
         // O .orElse(null) evita erros se o ID não existir
         Postagem postagem = postagemRepository.findById(id).orElse(null);
+
+        // Verifica se a postagem existe antes de contar a visita
+        if (postagem != null) {
+            postagem.setVisualizacoes(postagem.getVisualizacoes() + 1); // Soma +1
+            postagemRepository.save(postagem); // Salva o novo número no banco
+        }
+
         mv.addObject("post", postagem);
         return mv;
     }

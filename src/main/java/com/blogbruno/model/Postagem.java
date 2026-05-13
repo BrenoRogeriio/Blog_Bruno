@@ -19,17 +19,21 @@ public class Postagem {
     private String autor;
     private LocalDate data;
 
+    // Novo campo para o contador de visitas (começa em zero)
+    private int visualizacoes = 0;
+
     // Construtor Vazio (Obrigatório para o Hibernate)
     public Postagem() {
     }
 
-    // Construtor Completo
-    public Postagem(Long id, String titulo, String conteudo, String autor, LocalDate data) {
+    // Construtor Completo (Atualizado com as visualizações)
+    public Postagem(Long id, String titulo, String conteudo, String autor, LocalDate data, int visualizacoes) {
         this.id = id;
         this.titulo = titulo;
         this.conteudo = conteudo;
         this.autor = autor;
         this.data = data;
+        this.visualizacoes = visualizacoes;
     }
 
     // Getters e Setters
@@ -47,4 +51,8 @@ public class Postagem {
 
     public LocalDate getData() { return data; }
     public void setData(LocalDate data) { this.data = data; }
+
+    // Getters e Setters das visualizações
+    public int getVisualizacoes() { return visualizacoes; }
+    public void setVisualizacoes(int visualizacoes) { this.visualizacoes = visualizacoes; }
 }

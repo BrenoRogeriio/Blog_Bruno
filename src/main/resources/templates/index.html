@@ -107,7 +107,7 @@
             <a sec:authorize="isAnonymous()" href="/login" class="btn btn-outline-light btn-sm px-3">Acesso Administrativo</a>
 
             <div sec:authorize="isAuthenticated()" class="d-flex align-items-center gap-3">
-                <span class="text-light border-end pe-3 small">Escitor: <strong th:text="${#authentication.name}"></strong></span>
+                <span class="text-light border-end pe-3 small">Escritor: <strong th:text="${#authentication.name}"></strong></span>
                 <a href="/novo-post" class="btn btn-gold btn-sm fw-bold">Escrever Artigo</a>
                 <form th:action="@{/logout}" method="post" style="display: inline;">
                     <button type="submit" class="btn btn-link text-danger text-decoration-none p-0 small">Encerrar Sessão</button>
@@ -142,10 +142,17 @@
                         LER ARTIGO COMPLETO →
                     </a>
 
-                    <div sec:authorize="isAuthenticated()" class="btn-group">
-                        <a th:href="@{'/editar/' + ${post.id}}" class="btn btn-sm btn-outline-secondary px-3">Editar</a>
-                        <a th:href="@{'/excluir/' + ${post.id}}" class="btn btn-sm btn-outline-danger px-3"
-                           onclick="return confirm('Apagar este registro permanentemente?')">Excluir</a>
+                    <div sec:authorize="isAuthenticated()" class="d-flex align-items-center gap-3">
+
+                        <span class="badge bg-dark py-2 px-3" style="font-size: 0.85rem;" title="Visualizações">
+                            👁 <span th:text="${post.visualizacoes}">0</span> visitas
+                        </span>
+
+                        <div class="btn-group">
+                            <a th:href="@{'/editar/' + ${post.id}}" class="btn btn-sm btn-outline-secondary px-3">Editar</a>
+                            <a th:href="@{'/excluir/' + ${post.id}}" class="btn btn-sm btn-outline-danger px-3"
+                               onclick="return confirm('Apagar este registro permanentemente?')">Excluir</a>
+                        </div>
                     </div>
                 </div>
             </div>
